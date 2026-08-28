@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-cream: #fbf6ef;
+  --color-cream-dark: #f1e7d6;
+  --color-terracotta: #c1694f;
+  --color-terracotta-dark: #a1543d;
+  --color-terracotta-light: #e3a692;
+  --color-clay: #b98868;
+  --color-sage: #7c8b6f;
+  --color-sage-dark: #5f6c54;
+  --color-blush: #f1d8cc;
+  --color-ink: #3a2e27;
+  --color-ink-soft: #6b5d53;
+  --color-ink-faint: #9c8f83;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+
+  button {
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  input {
+    font-family: inherit;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+}
