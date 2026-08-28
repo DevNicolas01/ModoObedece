@@ -1,11 +1,6 @@
 import { useState } from "react";
 import { Modal } from "./Modal";
-import {
-  COMPANY_CNPJ_PLACEHOLDER,
-  COMPANY_NAME_PLACEHOLDER,
-  PRIVACY_POLICY_PARAGRAPHS,
-  TERMS_OF_SERVICE_PARAGRAPHS,
-} from "../data/legalCopy";
+import { PRIVACY_POLICY_PARAGRAPHS, TERMS_OF_SERVICE_PARAGRAPHS } from "../data/legalCopy";
 
 export function Footer() {
   const [openModal, setOpenModal] = useState<"privacy" | "terms" | null>(null);
@@ -21,11 +16,8 @@ export function Footer() {
         </button>
       </div>
 
-      {/* Preencher com a razão social e o CNPJ reais da empresa antes de publicar. */}
+      {/* Identificação legal (razão social + CNPJ) entra aqui assim que for definida. */}
       <p className="mt-2 text-[11px] text-ink-faint">
-        {COMPANY_NAME_PLACEHOLDER} · {COMPANY_CNPJ_PLACEHOLDER}
-      </p>
-      <p className="mt-1 text-[11px] text-ink-faint">
         © {new Date().getFullYear()} Modo Obedece. Todos os direitos reservados.
       </p>
 

@@ -13,6 +13,8 @@ import { SocialProof } from "./screens/SocialProof";
 import { Offer } from "./screens/Offer";
 import { calculateProfile } from "./logic/profileCalculator";
 import { createLead, updateLeadProfile } from "./lib/leads";
+import { trackEvent } from "./lib/pixel";
+import { saveLastAnswers, saveLastLead } from "./lib/lastSession";
 import type { LeadInfo, QuizAnswerKey, QuizAnswers } from "./types/quiz";
 
 type Step =
@@ -39,13 +41,24 @@ export default function App() {
   const profile = useMemo(() => calculateProfile(answers), [answers]);
 
   function updateAnswer(key: QuizAnswerKey, value: string) {
-    setAnswers((prev) => ({ ...prev, [key]: value }));
+    setAnswers((prev) => {
+      const next = { ...prev, [key]: value };
+      saveLastAnswers(next);
+      return next;
+    });
+  }
+
+  function handleStart() {
+    trackEvent("QuizStart");
+    setStep("block1");
   }
 
   async function handleLeadSubmit(lead: LeadInfo) {
     setLeadInfo(lead);
+    saveLastLead(lead);
     const id = await createLead(lead, answers);
     setLeadId(id);
+    trackEvent("Lead", { content_name: lead.tipo_contato });
     setStep("result");
   }
 
@@ -53,6 +66,7 @@ export default function App() {
     if (step === "result" && !profileSyncedRef.current) {
       profileSyncedRef.current = true;
       updateLeadProfile(leadId, profile.nome);
+      trackEvent("ViewContent", { content_name: profile.nome });
     }
   }, [step, leadId, profile.nome]);
 
@@ -60,7 +74,7 @@ export default function App() {
 
   switch (step) {
     case "hero":
-      screen = <Hero onStart={() => setStep("block1")} />;
+      screen = <Hero onStart={handleStart} />;
       break;
     case "block1":
       screen = (

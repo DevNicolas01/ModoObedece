@@ -19,38 +19,44 @@ export function SocialProof({ onNext }: SocialProofProps) {
         </p>
       </div>
 
-      <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2">
+      <div
+        className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2"
+        style={{
+          WebkitMaskImage: "linear-gradient(to right, black 90%, transparent 100%)",
+          maskImage: "linear-gradient(to right, black 90%, transparent 100%)",
+        }}
+      >
         {testimonials.map((t) => (
           <div
             key={t.id}
-            className="flex w-[78%] flex-shrink-0 snap-center flex-col gap-3 rounded-2xl border border-cream-dark bg-white/70 p-4"
+            className="flex h-[302px] w-[74%] flex-shrink-0 snap-center flex-col gap-3 rounded-2xl border border-cream-dark bg-white/70 p-4"
           >
             {t.isVideo ? (
               // ESPAÇO PARA VÍDEO: depoimento em vídeo, formato retrato
               // estilo Reels — thumbnail real do vídeo entra aqui, com o
               // botão de play sobreposto.
-              <div className="relative flex aspect-[9/16] items-center justify-center rounded-xl border-2 border-dashed border-clay/40 bg-cream-dark/70">
-                <span className="absolute top-3 px-4 text-center text-[11px] font-medium text-ink-soft">
-                  Depoimento em vídeo (thumbnail)
+              <div className="relative flex h-28 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-clay/40 bg-cream-dark/70">
+                <span className="absolute inset-x-0 top-2 px-2 text-center text-[10px] font-medium leading-tight text-ink-soft">
+                  Depoimento em vídeo
                 </span>
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-terracotta text-cream shadow-md">
-                  <Play size={20} fill="currentColor" strokeWidth={0} />
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-terracotta text-cream shadow-md">
+                  <Play size={16} fill="currentColor" strokeWidth={0} />
                 </div>
               </div>
             ) : (
-              <div className="flex items-center gap-3">
+              <div className="flex flex-shrink-0 items-center gap-3">
                 {/* ESPAÇO PARA FOTO: foto de perfil redonda da mãe */}
-                <div className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-dashed border-clay/40 bg-cream-dark/70 text-clay/60">
+                <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border-2 border-dashed border-clay/40 bg-cream-dark/70 text-clay/60">
                   <UserRound size={20} />
                 </div>
-                <div>
-                  <p className="text-sm font-semibold text-ink">{t.name}</p>
-                  <p className="text-xs text-ink-faint">{t.childAge}</p>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-ink">{t.name}</p>
+                  <p className="truncate text-xs text-ink-faint">{t.childAge}</p>
                 </div>
               </div>
             )}
 
-            <div className="flex gap-0.5">
+            <div className="flex flex-shrink-0 gap-0.5">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star
                   key={i}
@@ -60,12 +66,14 @@ export function SocialProof({ onNext }: SocialProofProps) {
               ))}
             </div>
 
-            <p className="text-sm leading-relaxed text-ink-soft">“{t.text}”</p>
+            <p className="line-clamp-4 text-sm leading-relaxed text-ink-soft">
+              “{t.text}”
+            </p>
 
             {t.isVideo && (
-              <div>
-                <p className="text-sm font-semibold text-ink">{t.name}</p>
-                <p className="text-xs text-ink-faint">{t.childAge}</p>
+              <div className="mt-auto flex-shrink-0">
+                <p className="truncate text-sm font-semibold text-ink">{t.name}</p>
+                <p className="truncate text-xs text-ink-faint">{t.childAge}</p>
               </div>
             )}
           </div>

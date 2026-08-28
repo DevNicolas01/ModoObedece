@@ -5,6 +5,7 @@ import { Countdown } from "../components/Countdown";
 import { StickyCTA } from "../components/StickyCTA";
 import { Accordion } from "../components/Accordion";
 import type { AccordionItem } from "../components/Accordion";
+import { trackEvent } from "../lib/pixel";
 import type { ProfileResult } from "../types/quiz";
 
 interface OfferProps {
@@ -51,7 +52,9 @@ const FAQ_ITEMS: AccordionItem[] = [
 // Enquanto a variável não existir, o clique não navega pra lugar nenhum —
 // só registra no console, pra não quebrar a experiência antes do gateway
 // estar configurado.
-function handleCheckoutClick() {
+function handleCheckoutClick(profileName: string) {
+  trackEvent("InitiateCheckout", { value: 37, currency: "BRL", content_name: profileName });
+
   const checkoutUrl = import.meta.env.VITE_CHECKOUT_URL;
   if (checkoutUrl) {
     window.location.href = checkoutUrl;
@@ -132,7 +135,9 @@ export function Offer({ profile }: OfferProps) {
         </div>
       </ScreenShell>
 
-      <StickyCTA onClick={handleCheckoutClick}>Garantir meu plano agora</StickyCTA>
+      <StickyCTA onClick={() => handleCheckoutClick(profile.nome)}>
+        Garantir meu plano agora
+      </StickyCTA>
     </>
   );
 }
