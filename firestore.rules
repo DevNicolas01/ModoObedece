@@ -1,0 +1,47 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Leads do funil público. Qualquer visitante pode criar (o quiz roda sem
+    // login) e atualizar só o próprio resultado do perfil uma única vez.
+    // Leitura, listagem e qualquer outro campo só pelo admin autenticado
+    // (painel de métricas).
+    match /leads/{leadId} {
+      allow create: if isValidLeadCreate();
+      allow update: if isAdmin() || isValidProfileUpdate();
+      allow read, list, delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+
+  function isAdmin() {
+    return request.auth != null;
+  }
+
+  function isValidLeadCreate() {
+    let data = request.resource.data;
+    return data.keys().hasAll([
+      "nome_crianca", "contato", "tipo_contato", "respostas_quiz",
+      "perfil_resultado", "utm_source", "utm_medium", "utm_campaign",
+      "utm_content", "comprou", "criado_em"
+    ])
+      && data.nome_crianca is string && data.nome_crianca.size() < 200
+      && data.contato is string && data.contato.size() < 200
+      && data.tipo_contato in ["whatsapp", "email"]
+      && data.perfil_resultado is string
+      && data.comprou == false
+      && data.criado_em == request.time;
+  }
+
+  // Tela 9 grava o perfil calculado assim que o quiz termina — permitido só
+  // uma vez (enquanto o campo ainda está vazio) e sem tocar em mais nada.
+  function isValidProfileUpdate() {
+    return resource.data.perfil_resultado == ""
+      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["perfil_resultado"])
+      && request.resource.data.perfil_resultado is string;
+  }
+}

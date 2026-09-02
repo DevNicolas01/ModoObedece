@@ -1,7 +1,7 @@
 import { ShieldCheck } from "lucide-react";
 import { ScreenShell } from "../components/ScreenShell";
 import { ProgressBar } from "../components/ProgressBar";
-import { MediaPlaceholder } from "../components/MediaPlaceholder";
+import { TapToPlayVideo } from "../components/TapToPlayVideo";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { blockThreeQuestions } from "../data/quizQuestions";
 
@@ -25,14 +25,7 @@ export function PatternBreak2({ onNext }: PatternBreak2Props) {
           poucos dias
         </h2>
 
-        {/* ESPAÇO PARA FOTO OU VÍDEO CURTO: depoimento em miniatura ou selo de
-            credibilidade (ex: print de mensagem real, foto de mãe sorrindo
-            com o filho, ou vídeo curto de depoimento). */}
-        <MediaPlaceholder
-          kind="video"
-          label="Depoimento em miniatura ou selo de credibilidade"
-          className="aspect-video w-full"
-        />
+        <TapToPlayVideo src="/depoimento-credibilidade.mp4" className="aspect-video w-full" />
 
         <p className="text-sm text-ink-soft">
           Só {REMAINING_QUESTIONS === 1 ? "falta mais 1 pergunta rápida" : `faltam mais ${REMAINING_QUESTIONS} perguntas rápidas`} pra

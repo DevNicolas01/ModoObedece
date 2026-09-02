@@ -5,6 +5,7 @@ export interface Testimonial {
   text: string;
   stars: number;
   isVideo?: boolean;
+  videoSrc?: string;
 }
 
 export const testimonials: Testimonial[] = [
@@ -15,6 +16,7 @@ export const testimonials: Testimonial[] = [
     text: "Em 3 dias já vi diferença nas birras na hora de dormir. Achei que era só mais uma promessa, mas o plano é bem específico.",
     stars: 5,
     isVideo: true,
+    videoSrc: "/depoimento1.mp4",
   },
   {
     id: "t2",

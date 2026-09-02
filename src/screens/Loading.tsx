@@ -9,7 +9,7 @@ interface LoadingProps {
 const MESSAGES = [
   "Analisando padrão comportamental...",
   "Cruzando respostas com perfil de idade...",
-  "Calibrando o Modo Obedece ideal para o seu filho...",
+  "Calibrando o Modo ideal para o seu filho...",
 ];
 
 const STEP_MS = 1500;

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Check, Loader2, Lock, Mail, MessageCircle } from "lucide-react";
 import { ScreenShell } from "../components/ScreenShell";
 import { PrimaryButton } from "../components/PrimaryButton";
+import { formatPhone } from "../lib/formatPhone";
 import type { LeadInfo, TipoContato } from "../types/quiz";
 
 interface LeadCaptureProps {
@@ -42,7 +43,7 @@ export function LeadCapture({ onSubmit }: LeadCaptureProps) {
     <ScreenShell className="flex-1 justify-center gap-6">
       <div className="text-center">
         <h2 className="text-2xl font-semibold leading-snug text-ink">
-          Seu Modo Obedece está pronto! 🎉
+          Seu Modo está pronto! 🎉
         </h2>
         <p className="mt-2 text-sm text-ink-soft">Pra onde enviamos o resultado?</p>
       </div>
@@ -63,7 +64,10 @@ export function LeadCapture({ onSubmit }: LeadCaptureProps) {
 
         <div className="flex gap-2">
           <button
-            onClick={() => setTipoContato("whatsapp")}
+            onClick={() => {
+              setTipoContato("whatsapp");
+              setContato("");
+            }}
             className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl border-2 py-2 text-sm font-medium transition-colors ${
               tipoContato === "whatsapp"
                 ? "border-terracotta bg-blush/60 text-terracotta"
@@ -73,7 +77,10 @@ export function LeadCapture({ onSubmit }: LeadCaptureProps) {
             <MessageCircle size={16} /> WhatsApp
           </button>
           <button
-            onClick={() => setTipoContato("email")}
+            onClick={() => {
+              setTipoContato("email");
+              setContato("");
+            }}
             className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl border-2 py-2 text-sm font-medium transition-colors ${
               tipoContato === "email"
                 ? "border-terracotta bg-blush/60 text-terracotta"
@@ -90,8 +97,13 @@ export function LeadCapture({ onSubmit }: LeadCaptureProps) {
           </label>
           <input
             type={tipoContato === "whatsapp" ? "tel" : "email"}
+            inputMode={tipoContato === "whatsapp" ? "numeric" : "email"}
             value={contato}
-            onChange={(e) => setContato(e.target.value)}
+            onChange={(e) =>
+              setContato(
+                tipoContato === "whatsapp" ? formatPhone(e.target.value) : e.target.value
+              )
+            }
             placeholder={tipoContato === "whatsapp" ? "(11) 91234-5678" : "voce@email.com"}
             className="w-full rounded-xl border-2 border-cream-dark bg-white/70 px-4 py-3 text-ink outline-none transition-colors focus:border-terracotta"
           />
@@ -112,7 +124,7 @@ export function LeadCapture({ onSubmit }: LeadCaptureProps) {
             {consentimento && <Check size={13} strokeWidth={3} />}
           </span>
           <span className="text-xs leading-relaxed text-ink-soft">
-            Autorizo receber o resultado e comunicações sobre o Modo Obedece pelo{" "}
+            Autorizo receber o resultado e comunicações sobre o EducaKids pelo{" "}
             {tipoContato === "whatsapp" ? "WhatsApp" : "e-mail"} informado acima.
           </span>
         </button>

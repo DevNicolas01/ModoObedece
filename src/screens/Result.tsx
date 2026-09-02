@@ -1,6 +1,5 @@
 import { Sparkles } from "lucide-react";
 import { ScreenShell } from "../components/ScreenShell";
-import { MediaPlaceholder } from "../components/MediaPlaceholder";
 import { UrgencyGauge } from "../components/UrgencyGauge";
 import { PrimaryButton } from "../components/PrimaryButton";
 import type { ProfileResult } from "../types/quiz";
@@ -20,13 +19,10 @@ export function Result({ profile, nomeCrianca, onNext }: ResultProps) {
         </span>
       </div>
 
-      {/* ESPAÇO PARA ILUSTRAÇÃO/BADGE: elemento visual tipo "resultado de
-          teste de personalidade" — um selo/emblema ilustrado representando o
-          perfil comportamental, pensado pra ser compartilhável em stories. */}
-      <MediaPlaceholder
-        kind="photo"
-        label={`Badge ilustrado do perfil: ${profile.nome}`}
-        className="mx-auto aspect-square w-40"
+      <img
+        src="/badge.jpg"
+        alt={`Badge ilustrado do perfil ${profile.nome}`}
+        className="mx-auto aspect-square w-40 rounded-full object-cover"
       />
 
       <div className="text-center">

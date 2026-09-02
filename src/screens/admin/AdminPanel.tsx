@@ -20,7 +20,7 @@ export function AdminPanel() {
   );
 
   useEffect(() => {
-    document.title = "Admin — Modo Obedece";
+    document.title = "Admin — EducaKids";
   }, []);
 
   const lastAnswers = getLastAnswers();
@@ -59,7 +59,7 @@ export function AdminPanel() {
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <ShieldCheck size={20} className="text-sage-dark" />
-          <h1 className="text-lg font-semibold text-ink">Admin — Modo Obedece</h1>
+          <h1 className="text-lg font-semibold text-ink">Admin — EducaKids</h1>
         </div>
         <button
           onClick={handleLogout}

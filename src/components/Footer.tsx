@@ -18,7 +18,7 @@ export function Footer() {
 
       {/* Identificação legal (razão social + CNPJ) entra aqui assim que for definida. */}
       <p className="mt-2 text-[11px] text-ink-faint">
-        © {new Date().getFullYear()} Modo Obedece. Todos os direitos reservados.
+        © {new Date().getFullYear()} EducaKids. Todos os direitos reservados.
       </p>
 
       <Modal

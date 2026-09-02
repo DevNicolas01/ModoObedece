@@ -1,7 +1,6 @@
 import { HeartHandshake } from "lucide-react";
 import { ScreenShell } from "../components/ScreenShell";
 import { ProgressBar } from "../components/ProgressBar";
-import { MediaPlaceholder } from "../components/MediaPlaceholder";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { buildValidationCopy } from "../data/patternBreakCopy";
 import { blockThreeQuestions, blockTwoQuestions } from "../data/quizQuestions";
@@ -27,13 +26,10 @@ export function PatternBreak1({ answers, onNext }: PatternBreak1Props) {
 
         <h2 className="text-2xl font-semibold leading-snug text-ink">{copy}</h2>
 
-        {/* ESPAÇO PARA FOTO: imagem ilustrativa de acolhimento/empatia — por
-            exemplo, mãe respirando fundo ou abraçando o filho após um momento
-            difícil. Transmite compreensão, não julgamento. */}
-        <MediaPlaceholder
-          kind="photo"
-          label="Imagem ilustrativa de acolhimento e empatia"
-          className="aspect-[4/3] w-full"
+        <img
+          src="/acolhimento.jpg"
+          alt="Mãe abraçando o filho em um momento de acolhimento"
+          className="aspect-[2/3] w-full rounded-3xl object-cover"
         />
 
         <p className="text-sm text-ink-soft">
